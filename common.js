@@ -1,3 +1,8 @@
+function notifySaved(origin,file){
+ if(!origin?.documentId)return
+ // The original document may have closed or navigated during the save.
+ chrome.tabs.sendMessage(origin.tabId,{type:'saved',file},{documentId:origin.documentId}).catch(()=>{})
+}
 const db=new Promise((resolve,reject)=>{
  const r=indexedDB.open('SiteSave',1)
  r.onupgradeneeded=()=>r.result.createObjectStore('sites')

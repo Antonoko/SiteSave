@@ -46,7 +46,7 @@ async function manage(){
   $('list').append(row)
  }
 }
-async function task({host,mode,src,error}){
+async function task({host,mode,src,error,origin}){
  const dir=await run('get',host)
  const as=mode==='as'
  $('heading').textContent=as?'图片另存为':mode==='bind'?'绑定本站目录':'保存到本站目录'
@@ -57,7 +57,7 @@ async function task({host,mode,src,error}){
   note('正在读取图片…')
   try{image=await readImage(src)}catch(e){
    note(e.message+' 可尝试 Chrome 自带的「图片另存为」。')
-   button('重试',()=>{$('buttons').replaceChildren();return task({host,mode,src})})
+   button('重试',()=>{$('buttons').replaceChildren();return task({host,mode,src,origin})})
    return
   }
  }
@@ -82,6 +82,7 @@ async function task({host,mode,src,error}){
  async function save(target){
   show(host,target)
   const name=image?await archive(target,image):null
+  if(name)notifySaved(origin,name)
   await run('put',target,host)
   done(name?'已保存 · '+name:'已绑定 · '+target.name)
  }
