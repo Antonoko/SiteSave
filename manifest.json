@@ -1,0 +1,11 @@
+{
+ "manifest_version":3,"name":"图集 · SiteSave","version":"0.1.0",
+ "description":"按网页所在站点记忆图片保存位置，支持一键归档与另存为。",
+ "icons":{"16":"16.png","48":"48.png","128":"128.png"},
+ "permissions":["contextMenus","storage","activeTab"],
+ "host_permissions":["https://*/*","http://*/*"],
+ "background":{"service_worker":"worker.js"},
+ "action":{"default_title":"图集 · 管理保存目录","default_popup":"panel.html"},
+ "options_ui":{"page":"panel.html","open_in_tab":true},
+ "content_scripts":[{"matches":["http://*/*","https://*/*"],"js":["shortcut.js"]}]
+}
